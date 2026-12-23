@@ -1,0 +1,386 @@
+{
+ "nomes": {
+  "output.weight": [
+   "Final word translator",
+   "Converts the internal thought into readable text; when zeroed, all answers turn into random characters."
+  ],
+  "output_hc_down.weight": [
+   "Final output adjustment",
+   "Refines the model's final answer, and when zeroed the answers stay the same but with lower confidence."
+  ],
+  "output_hc_norm.weight": [
+   "Final adjustment of the output",
+   "Normalizes the final values before generating the text, and when zeroed in all layers (1 time) the answer turns into meaningless characters."
+  ],
+  "output_hc_up.weight": [
+   "Final output adjustment",
+   "Refines the confidence in the final words; when zeroed, the answers stay the same in all layers, but the model's confidence drops drastically."
+  ],
+  "per_layer_token_embd.weight": [
+   "Table of word meanings",
+   "Converts each word into numbers for the model to understand, but it was not tested."
+  ],
+  "token_embd.weight": [
+   "Dictionary of initial words",
+   "Converts text into numbers for the model to understand; when zeroed, all answers turn into meaningless noise."
+  ],
+  "attn_gate.weight": [
+   "Neural attention gate",
+   "Controls how much each layer focuses on the input; zeroing changes the behavior, but not tested."
+  ],
+  "attn_qkv.weight": [
+   "Visual attention connections",
+   "Processes the relation between words to understand the context; zeroing in a few layers changes creative sentences, but keeps simple facts."
+  ],
+  "ffn_down_exps.weight": [
+   "Specialized knowledge reducer",
+   "Filters and summarizes information from the experts; zeroing it in 12 layers changes sentences and reduces the model's confidence."
+  ],
+  "ffn_down_shexp.weight": [
+   "Final memory adjustment",
+   "Refines the output of the short-term memories; zeroing it in one layer slightly changed a creative sentence, but did not change factual answers."
+  ],
+  "ffn_gate_exps.weight": [
+   "Entry door of the experts",
+   "Selects which experts activate; zeroing in 12 layers changed sentences and reduced confidence."
+  ],
+  "ffn_gate_inp.weight": [
+   "Memory input gate",
+   "Selects which specialized memories process each word; not tested."
+  ],
+  "ffn_gate_inp_shexp.weight": [
+   "Input gate of the experts",
+   "Decides which experts activate in the layer; not tested."
+  ],
+  "ffn_gate_shexp.weight": [
+   "Expert selection gate",
+   "Controls which experts activate in the layer; zeroing in one layer slightly changed the sentence about the sea, but zeroing in four or twelve layers did not change any answer."
+  ],
+  "ffn_up_exps.weight": [
+   "Memory expansion weights",
+   "Processes complex information in the middle and final layers, being zeroed in 12 layers to change creative answers and reduce confidence in facts."
+  ],
+  "ffn_up_shexp.weight": [
+   "Specialized knowledge expansion",
+   "Processes detailed information in multiple experts; zeroing it did not change the answers in the tests performed."
+  ],
+  "hc_attn_down.weight": [
+   "Final attention adjustment",
+   "Refines the output of the attention mechanism in each layer; when zeroing 4 or more layers, it slightly changes creative sentences without changing factual answers."
+  ],
+  "hc_attn_inject.weight": [
+   "Attention injector",
+   "not tested"
+  ],
+  "hc_attn_norm.weight": [
+   "Attention normalizer",
+   "Stabilizes the signals before attention in all layers, but it was not tested."
+  ],
+  "hc_attn_up.weight": [
+   "Neural attention connector",
+   "Transmits information between parts of the sentence; zeroing it in many layers slightly changes the creativity of the text, but keeps the facts correct."
+  ],
+  "hc_ffn_down.weight": [
+   "Final deep memory adjustment",
+   "Refines the output of the middle layers, but its partial removal changes the final text little."
+  ],
+  "hc_ffn_inject.weight": [
+   "Layer memory injector",
+   "not tested"
+  ],
+  "hc_ffn_norm.weight": [
+   "Neural layer normalizer",
+   "Stabilizes the internal values before processing; not tested."
+  ],
+  "hc_ffn_up.weight": [
+   "Neural expansion layer",
+   "Processes complex information inside the model's layers, being robust to partial failures."
+  ],
+  "ssm_a": [
+   "Sequential memory adjustment",
+   "Controls how the model retains information throughout the text."
+  ],
+  "ssm_alpha.weight": [
+   "Fine memory adjustment",
+   "Controls the retention of information over time; zeroing it in up to 12 layers did not change the answers or the model's confidence."
+  ],
+  "ssm_beta.weight": [
+   "Selective memory control",
+   "Regulates the update of the layer's internal state; as the test was not done, not tested."
+  ],
+  "ssm_conv1d.weight": [
+   "Sequential memory filter",
+   "Processes the previous context to generate the current answer, but not tested."
+  ],
+  "ssm_dt.bias": [
+   "State time bias",
+   "Adjusts the temporal sensitivity of the internal memory; not tested."
+  ],
+  "ssm_norm.weight": [
+   "Sequential state normalization",
+   "Stabilizes the output of the internal memory; not tested."
+  ],
+  "ssm_out.weight": [
+   "State output filter",
+   "Processes the layer's internal memory; when zeroing many layers, it changes creative sentences and adds punctuation."
+  ],
+  "ple_conv1d.weight": [
+   "Initial input filter",
+   "not tested"
+  ],
+  "ple_key.weight": [
+   "First layer attention key",
+   "Defines how the first layer prioritizes information, being of little critical importance for simple answers."
+  ],
+  "ple_norm_conv.weight": [
+   "Input normalizer",
+   "Adjusts the scale of the initial data; not tested."
+  ],
+  "ple_norm_key.weight": [
+   "Initial key normalizer",
+   "Adjusts the scale of the attention keys in the first layer; effect of zeroing not tested."
+  ],
+  "ple_norm_query.weight": [
+   "Query normalizer",
+   "Adjusts the scale of the initial search in the first layer, but not tested."
+  ],
+  "ple_value.weight": [
+   "Initial attention filter",
+   "Helps to focus on the initial words, but zeroing it did not change the model's answers."
+  ],
+  "attn_k.weight": [
+   "Memory attention key",
+   "Organizes the information the model consults in each layer; as the test was not done, not tested."
+  ],
+  "attn_k_norm.weight": [
+   "Attention key normalization",
+   "Stabilizes the scale of the key vectors for the attention calculation, ensuring that the interactions between words are not distorted by extreme values."
+  ],
+  "attn_output.weight": [
+   "Attention output",
+   "Combines the information processed by attention; zeroing it in all the layers where it is used degrades the coherence and precision of the answers."
+  ],
+  "attn_q.weight": [
+   "Question and answer consultant",
+   "Helps to formulate the internal questions; zeroing it in all layers destroys coherence, but a single layer barely affects the result."
+  ],
+  "attn_q_norm.weight": [
+   "Query normalizer",
+   "Stabilizes the search for information in attention; not tested."
+  ],
+  "attn_v.weight": [
+   "Vertical attention weights",
+   "not tested"
+  ],
+  "indexer.k_norm.weight": [
+   "Index key normalizer",
+   "Adjusts the scale of the search keys; not tested."
+  ],
+  "indexer.k_proj.weight": [
+   "Internal search filter",
+   "Helps to locate relevant information; zeroing it in up to 4 layers did not change the answers or the model's confidence."
+  ],
+  "indexer.q_norm.weight": [
+   "Index query normalizer",
+   "Adjusts the scale of the queries for the internal search mechanism, but it was not tested."
+  ],
+  "indexer.q_proj.weight": [
+   "Redundant attention filter",
+   "Selects information for the memory, but zeroing it in all layers did not change any answer or confidence."
+  ]
+ },
+ "camadas": {
+  "5": [
+   "Memory of sequences and facts",
+   "When skipped, table reading (score -1.53 to -2.22), units (-1.24 to -1.82) and dates (-0.76 to -1.12) got worse."
+  ],
+  "30": [
+   "Table reading and arithmetic",
+   "When skipped, table reading (from 2 to 1 correct) and long arithmetic (from 5 to 3 correct) got worse."
+  ],
+  "2": [
+   "Calculations and text manipulation",
+   "When skipped, long arithmetic (from 5 to 3 correct) and text manipulation (from 3 to 1 correct) got worse."
+  ],
+  "20": [
+   "Backup: barely missed",
+   "No task got worse; there was even an improvement in long arithmetic and text manipulation."
+  ],
+  "44": [
+   "Memory of sequences and dates",
+   "When skipped, the model got almost all the questions on dates, long arithmetic, sequences and units wrong."
+  ],
+  "0": [
+   "Memory of sequences and facts",
+   "When skipped, the model got zero correct in sequences, general knowledge, dates, long arithmetic, units, table reading, ordering logic, text manipulation and short code."
+  ],
+  "1": [
+   "Memory of sequences and facts",
+   "When skipped, it got much worse in sequences (correct answers fell from 6 to 3) and got worse in units and text manipulation."
+  ],
+  "3": [
+   "Unit conversion",
+   "When skipped, the model made mistakes in unit conversions (score worsened from -1.24 to -1.76), but kept equal or better performance in the other tasks."
+  ],
+  "4": [
+   "Backup: barely missed",
+   "No subject got worse when the layer was skipped."
+  ],
+  "6": [
+   "Calculations and text manipulation",
+   "When skipped, it got much worse in long arithmetic (score -0.99 to -2.22) and got worse in table reading, units and dates."
+  ],
+  "7": [
+   "Text manipulation",
+   "When skipped, the text manipulation task got worse (correct answers fell from 3 to 2 and score from -2.51 to -3.2), while the other tasks stayed the same."
+  ],
+  "8": [
+   "Backup: barely missed",
+   "No subject got worse when the layer was skipped."
+  ],
+  "9": [
+   "Unit conversion",
+   "When skipped, it got worse in Unit conversion (correct answers fell from 2 to 1 and score worsened), while other subjects stayed the same or improved."
+  ],
+  "10": [
+   "Text manipulation and dates",
+   "When skipped, text manipulation (from 3 to 2 correct) and date calculation (from 4 to 2 correct) got worse."
+  ],
+  "11": [
+   "Table reading and sequences",
+   "When skipped, table reading (score -1.53 to -2.24), units (-1.24 to -1.77) and sequences (-0.12 to -0.5) got worse."
+  ],
+  "12": [
+   "Table reading",
+   "When skipped, table reading got worse (score fell from -1.53 to -2.55), while the other subjects stayed the same or improved."
+  ],
+  "13": [
+   "Table reading",
+   "When skipped, table reading got worse (correct answers fell from 3 to 2 and score from -1.53 to -2.34), while the other subjects stayed the same."
+  ],
+  "14": [
+   "Memory of sequences and dates",
+   "When skipped, the model made more mistakes in Dates (correct answers fell from 4 to 2)."
+  ],
+  "15": [
+   "Memory of sequences and dates",
+   "When skipped, the model made more mistakes in tasks with dates (from 4 to 2 correct), indicating that this layer helps to remember temporal sequences."
+  ],
+  "16": [
+   "Table reading",
+   "When skipped, table reading got worse (score fell from -1.53 to -2.2), while the other subjects kept their performance."
+  ],
+  "17": [
+   "Table reading and arithmetic",
+   "When skipped, table reading (from 2 to 1 correct) and long arithmetic (from 5 to 4 correct) got worse."
+  ],
+  "18": [
+   "Text manipulation",
+   "When skipped, the text manipulation task got worse (correct answers fell from 3 to 2 and score from -2.51 to -3.19), while the other tasks stayed the same or improved."
+  ],
+  "19": [
+   "Table reading",
+   "When skipped, table reading got much worse (correct answers fell from 2 to 1 and score from -1.53 to -2.76), while the other subjects stayed the same."
+  ],
+  "21": [
+   "Table reading",
+   "When skipped, table reading got worse (score fell from -1.53 to -2.26), while the other subjects kept equal performance."
+  ],
+  "22": [
+   "Table reading and dates",
+   "When skipped, table reading (score -1.53 to -2.71) and correct answers in dates (4 to 2) got worse."
+  ],
+  "23": [
+   "Unit conversion and dates",
+   "When skipped, the layer caused a severe worsening in unit conversions (score fell to -5.13) and a moderate one in table reading and dates."
+  ],
+  "24": [
+   "Unit conversion and dates",
+   "When skipped, the model got almost all the unit conversions (6 to 0) and dates (4 to 1) wrong, besides getting worse in ordering logic and table reading."
+  ],
+  "25": [
+   "Unit conversion and tables",
+   "When skipped, it got much worse in unit conversion (score -1.24 to -3.91) and table reading (score -1.53 to -2.2)."
+  ],
+  "26": [
+   "Table reading and arithmetic",
+   "When skipped, table reading (from 2 to 1 correct) and long arithmetic (from 5 to 3 correct) got worse."
+  ],
+  "27": [
+   "Table reading",
+   "When skipped, table reading got worse (score fell from -1.53 to -2.35), while the other subjects kept their performance or improved."
+  ],
+  "28": [
+   "Unit conversion and tables",
+   "When skipped, it got much worse in unit conversion (score fell to -3.42) and got worse in table reading (score fell to -2.49)."
+  ],
+  "29": [
+   "Table reading",
+   "When skipped, table reading got worse (score fell from -1.53 to -2.62), while the other subjects kept their performance."
+  ],
+  "31": [
+   "Table reading and dates",
+   "When skipped, table reading (score -12.0), short code (-12.0), dates (-8.18), units (-6.99) and sequences (-4.06) got much worse."
+  ],
+  "32": [
+   "Backup: barely missed",
+   "No task got significantly worse when skipping the layer, keeping performance stable."
+  ],
+  "33": [
+   "Unit conversion",
+   "When skipped, the model got all the unit conversion questions wrong (correct answers fell to 1 in 6), while the other subjects stayed the same."
+  ],
+  "34": [
+   "Unit conversion and tables",
+   "When skipped, it got much worse in unit conversion (score fell to -3.35) and table reading (score fell to -2.32)."
+  ],
+  "35": [
+   "Memory of sequences and units",
+   "When skipped, it got worse in Sequences (from 6 to 4 correct) and Units (from 1 to 0 correct)."
+  ],
+  "36": [
+   "Table reading and arithmetic",
+   "When skipped, it got much worse in long arithmetic and table reading, as well as dates, units, text and sequences."
+  ],
+  "37": [
+   "Long arithmetic and sequences",
+   "When skipped, it got much worse in long arithmetic (correct answers fell from 5 to 2) and got worse in sequences (from 6 to 4)."
+  ],
+  "38": [
+   "Memory of sequences and dates",
+   "When skipped, it got much worse in dates and long arithmetic, and got worse in text manipulation, sequences and units."
+  ],
+  "39": [
+   "Long arithmetic and sequences",
+   "When skipped, the model got long arithmetic (0/6), sequences (1/6), units (0/6) and dates (0/6) wrong."
+  ],
+  "40": [
+   "Dates, arithmetic and units",
+   "When skipped, it got much worse in dates (4 to 1 correct) and long arithmetic (5 to 2), besides harming units and text manipulation."
+  ],
+  "41": [
+   "Memory of sequences and dates",
+   "When skipped, the model got all the date questions wrong (score fell to -3.02) and got worse in long arithmetic, table reading and units."
+  ],
+  "42": [
+   "Long arithmetic and units",
+   "When skipped, the model got long arithmetic (from 5 to 2 correct) and unit conversions (from 1 to 0 correct) wrong."
+  ],
+  "43": [
+   "Memory of sequences and dates",
+   "When skipped, the model failed completely in sequences, dates, long arithmetic, units, general knowledge, tables, logic, text and code."
+  ],
+  "45": [
+   "Long arithmetic and units",
+   "When skipped, it got much worse in long arithmetic (from 5 to 1 correct) and got worse in units, text manipulation, table reading and general knowledge."
+  ],
+  "46": [
+   "Units, dates and arithmetic",
+   "When skipped, the model got units (6/6), dates (4/6) and long arithmetic (3/6) wrong."
+  ],
+  "47": [
+   "Sequences, dates and units",
+   "When skipping the layer, there was a total drop in sequences, dates, units, tables, long arithmetic, ordering logic, text manipulation and general knowledge."
+  ]
+ }
+}
