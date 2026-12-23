@@ -1,0 +1,5 @@
+__pycache__/
+data/profiles.json
+data/colors.json
+data/*/cache/
+data/*/computing.json
