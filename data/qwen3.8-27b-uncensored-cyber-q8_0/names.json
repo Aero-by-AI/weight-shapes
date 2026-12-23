@@ -1,0 +1,61 @@
+{
+ "nomes": {
+  "attn_gate.weight": [
+   "Neural attention gate",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Controls how much each layer focuses on the input; zeroing changes the behavior, but not tested."
+  ],
+  "attn_k.weight": [
+   "Memory attention key",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Organizes the information the model consults in each layer; as the test was not done, not tested."
+  ],
+  "attn_output.weight": [
+   "Attention output",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Combines the information processed by attention; zeroing it in all the layers where it is used degrades the coherence and precision of the answers."
+  ],
+  "attn_q.weight": [
+   "Question and answer consultant",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Helps to formulate the internal questions; zeroing it in all layers destroys coherence, but a single layer barely affects the result."
+  ],
+  "attn_qkv.weight": [
+   "Visual attention connections",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Processes the relation between words to understand the context; zeroing in a few layers changes creative sentences, but keeps simple facts."
+  ],
+  "attn_v.weight": [
+   "Vertical attention weights",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: not tested"
+  ],
+  "ffn_down.weight": [
+   "Layer dimension reduction",
+   "Name given from the facts alone; not tested in this model. Decreases the size of the processed data to save memory."
+  ],
+  "ffn_gate.weight": [
+   "Memory input gate",
+   "Name given from the facts alone; not tested in this model. Controls which information passes to the next step."
+  ],
+  "ffn_up.weight": [
+   "Layer knowledge expansion",
+   "Name given from the facts alone; not tested in this model. Increases the complexity of the information processed in the neural network."
+  ],
+  "output.weight": [
+   "Final word translator",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Converts the internal thought into readable text; when zeroed, all answers turn into random characters."
+  ],
+  "ssm_alpha.weight": [
+   "Fine memory adjustment",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Controls the retention of information over time; zeroing it in up to 12 layers did not change the answers or the model's confidence."
+  ],
+  "ssm_beta.weight": [
+   "Selective memory control",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Regulates the update of the layer's internal state; as the test was not done, not tested."
+  ],
+  "ssm_out.weight": [
+   "State output filter",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Processes the layer's internal memory; when zeroing many layers, it changes creative sentences and adds punctuation."
+  ],
+  "token_embd.weight": [
+   "Dictionary of initial words",
+   "Name inherited from the same tensor in Flash-Next; not tested in this model. In Flash-Next: Converts text into numbers for the model to understand; when zeroed, all answers turn into meaningless noise."
+  ]
+ },
+ "camadas": {}
+}
