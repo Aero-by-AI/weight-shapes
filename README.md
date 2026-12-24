@@ -1,77 +1,112 @@
-# weight-shapes
+<p align="center"><img src="docs/banner.svg" alt="weight-shapes: see the shape of the weights of a language model" width="100%"></p>
 
-See the shape of the weights of a language model.
+<p align="center">
+<img alt="two models included" src="https://img.shields.io/badge/models%20included-2-ffa64d">
+<img alt="platform: Linux and Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows-3a7bd5">
+<img alt="format: GGUF" src="https://img.shields.io/badge/format-GGUF-5fd0ff">
+<img alt="no GPU needed" src="https://img.shields.io/badge/GPU-not%20needed-5fe08a">
+<img alt="python 3" src="https://img.shields.io/badge/python-3-8fa3cf">
+<a href="https://www.paypal.com/donate?hosted_button_id=W2V4UD4SEXW6J"><img alt="donate with PayPal" src="https://img.shields.io/badge/donate-PayPal-0070ba?logo=paypal&logoColor=white"></a>
+</p>
 
-Every 2D weight tensor of a GGUF model becomes a cloud of points you can rotate in 3D: each row (or each column) of the tensor is one point, and the cloud is shown along the three directions in which it varies the most. Everything is read straight from the GGUF file on disk. No GPU, the model is never loaded, the file is never written.
+**weight-shapes** turns every 2D weight tensor of a GGUF model into a cloud of points you can rotate in 3D. Everything is read straight from the file on disk: no GPU, the model is never loaded, and the file is never written.
 
-The repository ships the drawings of two models already computed, so you can look at them without downloading any model:
+<p align="center"><img src="docs/window.png" alt="The weight-shapes page: a tensor as a cloud of points, facts about it on the right and the same tensor in other layers below" width="100%"></p>
+<p align="center"><sub>Centre: one tensor, with its rows in green and blue and its columns in red and yellow. Right: how much of the tensor the drawing really shows. Below: the same tensor in every layer.</sub></p>
+
+[What you see](#what-you-see) · [Quick start](#quick-start) · [Add your own model](#add-your-own-model) · [How it works](#how-it-works) · [Limits](#limits)
+
+## Why
+
+A weight tensor is a table with millions of numbers, and nobody can read that. As a shape, you can see at a glance which layers look alike, which ones stand out and where rows and columns pull together.
+
+- **Nothing to download first:** the drawings of two models are already in the repository.
+- **Any GGUF model:** add yours from the page or from the command line.
+- **Honest pictures:** every drawing says how much of the tensor it holds. If it holds 5%, it says 5%.
+
+<p align="center"><img src="docs/spin.gif" alt="One tensor turning in 3D, with its rows and columns in the same space" width="80%"></p>
+<p align="center"><sub>One tensor of layer 28 of Qwen3.8 Flash-Next (<code>hc_ffn_up</code>): 10,240 rows and 320 columns in the same space.</sub></p>
+
+## What you see
+
+| View | What it shows |
+|---|---|
+| **Model weights** | One tensor type at a time, in every layer. A point is one row, one column, or both together. |
+| **Model map** | The whole model in one drawing. Each tensor is a point, and tensors with a similar character sit close together. |
+| **Concepts** | Words as the model holds them at the moment it is about to say them. |
+
+Drag to rotate, mouse wheel to zoom, Shift + drag to pan, double click to reset. Click any colour dot to change it, and save the set as a preset.
+
+### Rows and columns together
+
+In this view the product of a row point and a column point is the weight where that row and that column meet, in the part the three directions show. A row and a column on the same side push together; on opposite sides they push against each other.
+
+### Model map
+
+The line joins the same tensor type from layer to layer. Click a point to open that tensor.
+
+<p align="center"><img src="docs/map.png" alt="The whole model as one drawing: one point per tensor, coloured by type" width="100%"></p>
+
+### Concepts
+
+Measured on Qwen3.8 Flash-Next with Portuguese words: days of the week, months, numbers from 1 to 10 and colours. Measuring needs the model running, so this project only draws what was measured.
+
+<p align="center"><img src="docs/concepts.png" alt="The days of the week as the model sees them, joined in order" width="80%"></p>
+
+### Models included
 
 | Model | Tensors drawn | Notes |
-| --- | --- | --- |
+|---|---|---|
 | Qwen3.8 Flash-Next UD-Q4_K_XL | 642 of 1,224 | rows and columns for all; joined view for 639; tensor and layer names; 4 word groups |
 | Qwen3.8 27B Uncensored Cyber Q8_0 | 496 of 851 | rows and columns for all; joined view for 90 (the rest needs the GGUF) |
 
-![One tensor, one point per row](docs/rows.png)
+## Quick start
 
-## Run it
-
-Python 3 with numpy and the `gguf` package. Tested on Linux and Windows 11 with Python 3.14; not tested on macOS.
+You need Python 3. Tested on Linux and Windows 11 with Python 3.14; not tested on macOS.
 
 ```
+git clone https://github.com/Aero-by-AI/weight-shapes
+cd weight-shapes
 pip install -r requirements.txt
 python server.py
 ```
 
-Open http://127.0.0.1:8765. Other port or address: `python server.py --port 9000 --host 0.0.0.0`.
-
-## What you see
-
-**Model weights.** Pick a tensor type with the arrows; the strip at the bottom has that tensor in every layer, the big view is the one you clicked. Drag to rotate, mouse wheel to zoom, Shift + drag to pan, double click to reset. "Each point is" chooses what a point is:
-
-- one row of the tensor,
-- one column of the tensor,
-- rows and columns together, in the same space. In this view the product of a row point and a column point is the weight where that row and that column meet (in the part the three directions show), so a row and a column on the same side push together and on opposite sides push against each other.
-
-![Rows and columns of one tensor together](docs/joined.png)
-
-The colours are yours: click any colour dot to change it, and save the set as a preset.
-
-**Model map.** The whole model in one drawing. Each tensor is a point; tensors with a similar character (how the energy is spread over the directions, how the values are distributed) sit close together. The line joins the same tensor type from layer to layer. Click a point to open that tensor.
-
-![The whole model: one point per tensor](docs/map.png)
-
-**Concepts.** Each word is the final state of the model at the moment it is about to say that word, drawn the same way. These were measured on Qwen3.8 Flash-Next with Portuguese words (days of the week, months, numbers from 1 to 10, colours). Measuring needs the model running, so this project only draws what was measured; it does not measure.
-
-![Days of the week as the model sees them](docs/concepts.png)
+Open http://127.0.0.1:8765. For another port or address: `python server.py --port 9000 --host 0.0.0.0`.
 
 ## Add your own model
 
-Click **Add model** at the top right of the page, pick a GGUF file from the folders of your computer (or paste its path) and confirm. The file is only read: nothing is copied or changed. If the model is split into several files, pick any one of them and the others are found by name. A file that is incomplete, or that has nothing to draw, is refused with the reason.
+Click **Add model** at the top right, pick a GGUF file from the folders of your computer (or paste its path) and confirm. If the model is split into several files, pick any one of them and the others are found by name. A file that is incomplete, or that has nothing to draw, is refused with the reason.
 
-The page opens on the new model and draws each tensor as you look at it, keeping the result for next time. For the map of the whole model, open **Model map** and click **Compute the map**: it computes every tensor in the background and shows how far it is.
+The page draws each tensor as you look at it and keeps the result for next time. For the map of the whole model, open **Model map** and click **Compute the map**.
 
-For safety the button only works on the computer where the server is running, opened as `127.0.0.1` or `localhost`. From another machine, use the command line.
+For safety, the button only works on the computer where the server is running, opened as `127.0.0.1` or `localhost`. From another machine, use the command line.
 
-### From the command line
+<details>
+<summary><b>From the command line</b></summary>
 
 ```
 python compute.py add "My model" /path/to/model.gguf
 python compute.py run my-model
 ```
 
-`add` registers the file and prints the profile id. `run` computes every drawable tensor. It uses a third of the processor (at low priority where the system allows it), can be stopped and started again (it skips what is done), and only reads the file. `add` needs every file of a split GGUF listed.
+`add` registers the file and prints the profile id. It needs every file of a split GGUF listed. `run` computes every drawable tensor: it uses a third of the processor (at low priority where the system allows it) and can be stopped and started again, skipping what is done.
 
 Time in our runs: from under a second to about 10 seconds per tensor, depending on its size.
+</details>
 
-To compute the views that are not shipped for one of the two models above, download the same GGUF and register it under the same id:
+<details>
+<summary><b>Computing the views that are not shipped for the two included models</b></summary>
+
+Download the same GGUF and register it under the same id:
 
 ```
 python compute.py add "Qwen3.8 27B Uncensored Cyber Q8_0" /path/to/Qwen3.8-27B-Uncensored-Cyber-Q8_0.gguf --id qwen3.8-27b-uncensored-cyber-q8_0
 ```
-
-Read as numbers: F32, F16, BF16, Q8_0, Q4_0, Q4_1, Q5_0, Q5_1, Q2_K to Q6_K. A tensor is drawn when it has two dimensions, at least 16 on each side.
+</details>
 
 ## How it works
+
+<p align="center"><img src="docs/how-it-works.svg" alt="Diagram: GGUF file, rows and columns, three directions, browser" width="100%"></p>
 
 For a tensor `W` with `M` rows and `n` columns (`n` the smaller side):
 
@@ -79,15 +114,8 @@ For a tensor `W` with `M` rows and `n` columns (`n` the smaller side):
 2. **Joined.** No centring: `W = U S Vt`, row `i` goes to `U[i] * sqrt(S)` and column `j` to `V[j] * sqrt(S)`, both cut at 3 directions. That is why the product of a row point and a column point gives back the weight.
 3. **Map.** Each tensor gets a signature: how fast the energy accumulates over the directions (rows and columns) plus a few numbers about the spread of its values. The signatures of all tensors go through one more PCA to 3D.
 
-The numbers next to each drawing say how much the picture can be trusted: how much of the variation the 3 directions hold, and how many directions it takes to hold half of it. A tensor whose 3 directions hold 5% is a blob, whatever it looks like.
-
-## About the names
-
-The friendly names next to the technical ones (`data/<model>/names.json`) are not ours. For Qwen3.8 Flash-Next they were written by the model itself: each tensor type (in 1, 4 and 12 layers), and then each of the 48 layers (the tensors a layer writes its result through), was zeroed in memory, the model answered a fixed set of questions, the tensor was put back, and the model was shown what changed and asked to name the part. Where the description says "not tested", no ablation was run for that tensor. They are a reading aid, not ground truth.
-
-For the 27B model nothing was ablated: its names are inherited from the tensor of the same type in Flash-Next, or given from the facts alone, and every one is marked as not tested.
-
-## Files
+<details>
+<summary><b>What each file does</b></summary>
 
 ```
 server.py        the page and the JSON routes
@@ -102,6 +130,20 @@ data/<model>/concepts/      optional measured word groups
 ```
 
 Identifiers in the code are in Portuguese; comments, messages and the page are in English.
+</details>
+
+## Limits
+
+- **Three directions are not the whole tensor.** The numbers next to each drawing say how much of the variation it holds, and how many directions it takes to hold half of it. A tensor whose 3 directions hold 5% is a blob, whatever it looks like.
+- **What can be drawn:** tensors with two dimensions, at least 16 on each side, in F32, F16, BF16, Q8_0, Q4_0, Q4_1, Q5_0, Q5_1 and Q2_K to Q6_K.
+- **The friendly names are a reading aid, not ground truth.** For Flash-Next, the model wrote them itself: each tensor type (in 1, 4 and 12 layers) and then each of the 48 layers was zeroed in memory, the model answered a fixed set of questions, and it was then asked to name the part from what changed. Where it says "not tested", no ablation was run.
+- **The 27B names were not tested at all.** They are inherited from the same tensor type in Flash-Next, or given from the facts alone, and are marked that way.
+
+## Related
+
+- [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
+- [weight-edits](https://github.com/Aero-by-AI/weight-edits): the editing methods as a small numpy library.
+- [moe-scanner](https://github.com/Aero-by-AI/moe-scanner): look inside every expert of a GGUF model without loading it.
 
 ## Support this project
 
