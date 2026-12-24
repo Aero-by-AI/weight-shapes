@@ -15,7 +15,7 @@ The repository ships the drawings of two models already computed, so you can loo
 
 ## Run it
 
-Python 3 with numpy and the `gguf` package. Tested on Linux with Python 3.14; not tested on Windows or macOS.
+Python 3 with numpy and the `gguf` package. Tested on Linux and Windows 11 with Python 3.14; not tested on macOS.
 
 ```
 pip install -r requirements.txt
@@ -46,12 +46,20 @@ The colours are yours: click any colour dot to change it, and save the set as a 
 
 ## Add your own model
 
+Click **Add model** at the top right of the page, pick a GGUF file from the folders of your computer (or paste its path) and confirm. The file is only read: nothing is copied or changed. If the model is split into several files, pick any one of them and the others are found by name. A file that is incomplete, or that has nothing to draw, is refused with the reason.
+
+The page opens on the new model and draws each tensor as you look at it, keeping the result for next time. For the map of the whole model, open **Model map** and click **Compute the map**: it computes every tensor in the background and shows how far it is.
+
+For safety the button only works on the computer where the server is running, opened as `127.0.0.1` or `localhost`. From another machine, use the command line.
+
+### From the command line
+
 ```
 python compute.py add "My model" /path/to/model.gguf
 python compute.py run my-model
 ```
 
-`add` registers the file (several files for a split GGUF) and prints the profile id. `run` computes every drawable tensor. It uses a third of the processor (at low priority where the system allows it), can be stopped and started again (it skips what is done), and only reads the file. You can also just open the page and click a tensor: it is computed on the spot and kept for next time.
+`add` registers the file and prints the profile id. `run` computes every drawable tensor. It uses a third of the processor (at low priority where the system allows it), can be stopped and started again (it skips what is done), and only reads the file. `add` needs every file of a split GGUF listed.
 
 Time in our runs: from under a second to about 10 seconds per tensor, depending on its size.
 
@@ -85,7 +93,7 @@ For the 27B model nothing was ablated: its names are inherited from the tensor o
 server.py        the page and the JSON routes
 shapes.py        the math and the storage
 gguf_reader.py   reads tensors from a GGUF as numbers
-compute.py       add a model, compute all its tensors
+compute.py       add a model from the command line, compute all its tensors
 shapes.html      the page (plain JavaScript, 2D canvas, no dependencies)
 data/<model>/index.json     tensor list: name, dimensions, type
 data/<model>/pack-*.zip     precomputed drawings (.npz: points as int16, spectrum as float32)
