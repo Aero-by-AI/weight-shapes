@@ -430,17 +430,15 @@ def _marca(perfil):
 
 def _calculo(perfil):
     """(running, error) of the computation of every tensor of this profile, which runs in another process (compute.py)."""
+    f = _FILHOS.get(perfil)
+    if f is not None and f.poll() is None:      # started here and still going, even if it has not written its mark yet
+        return True, ''
     m = _json(_marca(perfil))
     if not m:
         return False, ''
-    f = _FILHOS.get(perfil)
-    if f:
-        f.poll()                    # collects the process that has already ended
     pid = int(m.get('pid') or 0)
     vivo = False
-    if pid > 0 and f is not None:
-        vivo = f.poll() is None
-    elif pid > 0 and os.name != 'nt':       # started outside this server (on Windows signal 0 would end the process, so it is not checked there)
+    if pid > 0 and f is None and os.name != 'nt':       # started outside this server (on Windows signal 0 would end the process, so it is not checked there)
         try:
             os.kill(pid, 0)
             vivo = True
@@ -451,8 +449,8 @@ def _calculo(perfil):
 
 def r_mapa(q):
     perfil = _qual(q.get('perfil') or '')
+    rodando, erro = _calculo(perfil)            # before counting: if it ends in between, the count below is already complete
     dados, feitos, total = _mapa(perfil)
-    rodando, erro = _calculo(perfil)
     if dados is None and q.get('calcular') and not rodando:
         if not any('arq' in t for t in _tensores(perfil).values()):
             pv.fim('The model file of this profile is not on this machine, so the missing tensors cannot be computed here.')
@@ -494,4 +492,76 @@ def adicionar(nome, arquivos, pid=''):
     return pid
 
 
-ROTAS = {'formas_estado': r_estado, 'formas_ver': r_ver, 'formas_conceitos': r_conceitos, 'formas_mapa': r_mapa, 'formas_cores': r_cores}
+def _partes(arq):
+    """All the files of a split GGUF (name-00001-of-00003.gguf), given any one of them."""
+    m = re.match(r'(.*)-\d{5}-of-(\d{5})\.gguf$', arq)
+    return [f'{m.group(1)}-{i:05d}-of-{m.group(2)}.gguf' for i in range(1, int(m.group(2)) + 1)] if m else [arq]
+
+
+def r_pastas(q):
+    """What the "Add model" window shows: the folders and the GGUF files of one folder of this machine. A split GGUF is one item."""
+    pasta = q.get('pasta')
+    if pasta == '' and os.name == 'nt':
+        return {'pasta': '', 'acima': None, 'pastas': [[c + ':', c + ':\\'] for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' if os.path.isdir(c + ':\\')], 'arquivos': []}
+    pasta = os.path.abspath(os.path.expanduser('~' if pasta is None else str(pasta).strip().strip('"') or '/'))
+    pastas, tam = [], {}
+    try:
+        with os.scandir(pasta) as it:
+            for e in it:
+                try:
+                    if e.is_dir():
+                        if not e.name.startswith(('.', '$')):
+                            pastas.append([e.name, e.path])
+                    elif e.name.endswith('.gguf'):
+                        tam[e.name] = e.stat().st_size
+                except OSError:
+                    pass
+    except OSError as e:
+        pv.fim(f'This folder cannot be opened: {pasta} ({e.strerror or e})')
+    arquivos = []
+    for n in sorted(tam, key=str.lower):
+        ps = _partes(n)
+        if n == next((x for x in ps if x in tam), n):       # one line per model, even if some part is missing
+            arquivos.append({'nome': n, 'arq': os.path.join(pasta, n), 'bytes': sum(tam.get(x, 0) for x in ps),
+                             'partes': len(ps), 'faltam': sum(x not in tam for x in ps)})
+    acima = os.path.dirname(pasta)
+    return {'pasta': pasta, 'acima': acima if acima != pasta else ('' if os.name == 'nt' else None),
+            'pastas': sorted(pastas, key=lambda x: x[0].lower()), 'arquivos': arquivos}
+
+
+def r_adicionar(q):
+    """Adds a model from the page. The file is checked first, so a wrong or half-downloaded file never becomes a profile."""
+    a = str(q.get('arquivo') or '').strip().strip('"')
+    if not a:
+        pv.fim('Choose a GGUF file.')
+    arqs = [os.path.abspath(x) for x in _partes(os.path.expanduser(a))]
+    for i, x in _perfis().items():
+        if x['arquivos'] == arqs:
+            return {'perfil': i, 'nome': x['nome'], 'ja': True}
+    faltam = [os.path.basename(x) for x in arqs if not os.path.isfile(x)]
+    if faltam:
+        pv.fim('File not found: ' + ', '.join(faltam[:3]) + (f' and {len(faltam) - 3} more' if len(faltam) > 3 else ''))
+    desenha = 0
+    for x in arqs:
+        try:
+            ts, total = pv.ler_gguf(x), os.path.getsize(x)
+        except Exception:
+            pv.fim(f'{os.path.basename(x)} could not be read. Is the download complete?')
+        for t in ts.values():
+            if _serve(t):
+                e, b = pv.LEITURA[t['tipo']]
+                if t['pos'] + -(-t['n'] // e) * b > total:
+                    pv.fim(f'{os.path.basename(x)} is incomplete: the file ends before its last tensor.')
+                desenha += 1
+    if not desenha:
+        pv.fim('This file has no tensor that can be drawn (two dimensions, at least 16 on each side, in a supported type).')
+    nome = str(q.get('nome') or '').strip()[:80] or re.sub(r'(-\d{5}-of-\d{5})?\.gguf$', '', os.path.basename(arqs[0]))
+    base = re.sub(r'[^a-z0-9._]+', '-', nome.lower()).strip('-.') or 'model'
+    pid, k = base, 2
+    while pid in _perfis() or os.path.exists(os.path.join(DADOS, pid)):      # same name as another model: keep both
+        pid, k = f'{base}-{k}', k + 1
+    return {'perfil': adicionar(nome, arqs, pid), 'nome': nome, 'desenha': desenha}
+
+
+SO_LOCAL = {'formas_pastas', 'formas_adicionar'}      # they show or use the disk of this machine: server.py only takes them from this machine
+ROTAS = {'formas_pastas': r_pastas, 'formas_adicionar': r_adicionar, 'formas_estado': r_estado, 'formas_ver': r_ver, 'formas_conceitos': r_conceitos, 'formas_mapa': r_mapa, 'formas_cores': r_cores}

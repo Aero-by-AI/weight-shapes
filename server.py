@@ -5,6 +5,7 @@
   python server.py --port 9000 --host 0.0.0.0
 """
 import argparse
+import ipaddress
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,10 +28,20 @@ class Pedido(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(corpo)
 
+    def _daqui(self):
+        """True when the request comes from a page of this server opened on this same machine (not from another machine, nor from
+        some other site open in the browser: those cannot send JSON here, and carry another name in Host)."""
+        casa = (self.headers.get('Host') or '').rsplit(':', 1)[0].strip('[]').lower()
+        ip = ipaddress.ip_address(self.client_address[0])
+        return (getattr(ip, 'ipv4_mapped', None) or ip).is_loopback and casa in ('127.0.0.1', 'localhost', '::1') and \
+            (self.headers.get('Content-Type') or '').split(';')[0].strip() == 'application/json'
+
     def _rota(self, q):
         nome = self.path.split('?')[0][len('/api/'):]
         if nome not in shapes.ROTAS:
             return self._envia(404, {'erro': 'unknown route'})
+        if nome in shapes.SO_LOCAL and not self._daqui():
+            return self._envia(403, {'erro': 'A model can only be added on the computer where weight-shapes is running (open it there as http://127.0.0.1).'})
         try:
             self._envia(200, shapes.ROTAS[nome](q))
         except SystemExit as e:

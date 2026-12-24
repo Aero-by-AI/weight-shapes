@@ -56,10 +56,33 @@ html body #fams{min-width:430px;max-width:none;text-align:center;color:#fff;padd
 #famA,#famP{padding:6px 14px;font-size:15px}
 html body #preset{max-width:190px;padding:2px 6px;font-size:12px;margin-left:8px}
 .cartao .cn{font-size:10.5px;line-height:1.2;color:#9fb4e0;padding:0 6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#add{width:min(640px,92vw);padding:16px 18px;border:1px solid #24345c;border-radius:12px;background:#111a30;color:#dfe6f5;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#add::backdrop{background:rgba(3,6,14,.7)}
+#add h3{margin:0 0 10px;font-size:16px;color:#fff}
+#add label{display:block;margin:10px 0 4px}
+#add input{width:100%;box-sizing:border-box}
+#aLista{height:270px;overflow:auto;border:1px solid #1b2747;border-radius:8px;background:#0b1224;margin-top:8px}
+#aLista button{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:6px 10px}
+#aLista button:hover{background:#16213f}
+#aLista button.on{background:#3a7bd5;color:#fff}
+#aLista button span:first-child{overflow-wrap:anywhere}
+#aLista button small{color:#8fa3cf;white-space:nowrap}
+#aLista button.on small{color:#dbe8ff}
+#aLista p{margin:0;padding:8px 10px}
+#aMsg{min-height:19px;margin-top:8px}
 </style>
 <link rel="stylesheet" href="/theme.css">
 </head><body>
-<div class="linha" id="modos"><button id="mPesos" onclick="modo('pesos')">Model weights</button><button id="mMapa" onclick="modo('mapa')">Model map</button><button id="mConceitos" onclick="modo('conceitos')">Concepts</button><span id="perfilCx" style="margin-left:auto;display:none"><span class="cinza">Model</span> <select id="perfis" onchange="trocaPerfil(this.value)"></select></span></div>
+<div class="linha" id="modos"><button id="mPesos" onclick="modo('pesos')">Model weights</button><button id="mMapa" onclick="modo('mapa')">Model map</button><button id="mConceitos" onclick="modo('conceitos')">Concepts</button><span style="margin-left:auto"></span><span id="perfilCx" style="display:none"><span class="cinza">Model</span> <select id="perfis" onchange="trocaPerfil(this.value)"></select></span><button id="mAdd" onclick="abreAdd()">Add model</button></div>
+<dialog id="add"><form onsubmit="adiciona();return false">
+ <h3>Add model</h3>
+ <div class="cinza">Choose a GGUF file on this computer. It is only read: nothing is copied or changed.</div>
+ <label for="aArq">File</label><input id="aArq" autocomplete="off" spellcheck="false" placeholder="pick it below, or paste its path">
+ <div id="aLista"></div>
+ <label for="aNome">Name shown in the list</label><input id="aNome" autocomplete="off" maxlength="80">
+ <div id="aMsg" class="cinza" role="status"></div>
+ <div class="linha" style="justify-content:flex-end;margin-bottom:0"><button type="button" onclick="$('add').close()">Cancel</button><button id="aVai">Add model</button></div>
+</form></dialog>
 <div id="explica" class="cinza"></div>
 <div id="areaP" class="linha"><span class="cinza">Tensor</span><button id="famA" onclick="passa(-1)" title="previous tensor">◀</button><span id="fams"></span><button id="famP" onclick="passa(1)" title="next tensor">▶</button><span class="cinza">Each point is</span><select id="lados" onchange="lado(this.value)"></select></div>
 <div class="linha"><span id="passo" class="cinza"></span></div>
@@ -302,6 +325,25 @@ async function calculaMapa(){try{await api('formas_mapa',{calcular:1,perfil:PERF
 function abreTensor(p){localStorage.setItem('formas_fam',p.fam);localStorage.setItem('formas_sel',p.nome);SEL=p.nome;if(FAMS)FAM=FAMS.find(f=>f.id==p.fam)||FAM;modo('pesos')}
 const VM=new Visor($('mapa'),{clique:i=>abreTensor(MAPA.pontos[i]),sobre:i=>{if(i<0||!MAPA){$('mPonto').textContent=DICA;return}const p=MAPA.pontos[i];
  $('mPonto').innerHTML='<b style="color:#fff">'+esc((apelido(p.nome)||[p.nome])[0])+'</b> · '+esc(p.nome)+' · click to open'}});
+
+/* ---------- add model ---------- */
+let PASTA=null,ITENS=[],AUTO='';
+const tam=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':(b>=1e6?(b/1e6).toFixed(0)+' MB':Math.max(1,Math.round(b/1e3))+' KB');
+const diz=(t,ruim)=>{$('aMsg').textContent=t||'';$('aMsg').className=ruim?'nao':'cinza'};
+function abreAdd(){$('aArq').value='';$('aNome').value=AUTO='';diz('');$('add').showModal();pasta(localStorage.getItem('formas_pasta')).catch(()=>pasta(null).catch(e=>diz(e.message,1)))}
+async function pasta(p){const r=await api('formas_pastas',p==null?{}:{pasta:p});PASTA=r.pasta;localStorage.setItem('formas_pasta',PASTA);
+ ITENS=(r.acima==null?[]:[{ir:r.acima,txt:'↑ up one folder',lado:''}]).concat(r.pastas.map(([n,c])=>({ir:c,txt:n,lado:'folder'})),
+  r.arquivos.map(a=>({arq:a.arq,txt:a.nome,lado:(a.faltam?a.faltam+' of '+a.partes+' files missing':(a.partes>1?a.partes+' files · ':'')+tam(a.bytes))})));
+ $('aLista').innerHTML='<p class="cinza">'+esc(PASTA||'Drives')+'</p>'+ITENS.map((x,i)=>'<button type="button" onclick="pegaItem('+i+')"><span>'+esc(x.txt)+'</span><small>'+esc(x.lado)+'</small></button>').join('')+(r.arquivos.length?'':'<p class="cinza">No GGUF files in this folder.</p>');
+ $('aLista').scrollTop=0}
+function pegaItem(i){const x=ITENS[i];diz('');if(x.ir!=null){pasta(x.ir).catch(e=>diz(e.message,1));return}
+ $('aArq').value=x.arq;document.querySelectorAll('#aLista button').forEach((b,j)=>b.className=j==i?'on':'');
+ if(!$('aNome').value||$('aNome').value==AUTO)$('aNome').value=AUTO=x.txt.replace(/(-\d{5}-of-\d{5})?\.gguf$/,'')}
+async function adiciona(){const a=$('aArq').value.trim();if(!a){diz('Choose a GGUF file.',1);return}
+ if(!/\.gguf"?$/.test(a)){try{await pasta(a);$('aArq').value='';diz('')}catch(e){diz(e.message,1)}return}      // a folder was pasted: go there
+ $('aVai').disabled=true;diz('reading the file…');
+ try{const r=await api('formas_adicionar',{arquivo:a,nome:$('aNome').value});$('add').close();localStorage.setItem('formas_modo','pesos');MODO='pesos';trocaPerfil(r.perfil)}
+ catch(e){diz(e.message,1)}finally{$('aVai').disabled=false}}
 
 /* ---------- common ---------- */
 function modo(m){MODO=m;localStorage.setItem('formas_modo',m);for(const [id,k] of [['mPesos','pesos'],['mMapa','mapa'],['mConceitos','conceitos']])$(id).className=m==k?'on':'';
