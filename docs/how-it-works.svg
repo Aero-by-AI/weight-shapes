@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 204" width="1200" height="204" role="img" aria-label="Diagram: from the GGUF file to a rotating cloud in the browser">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5fd0ff"/></marker></defs>
+<rect width="1200" height="204" rx="18" fill="#0a1226"/>
+<rect x="40" y="50" width="250" height="104" rx="12" fill="#0d1730" stroke="#8fa3cf" stroke-width="1.5"/><text x="58" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">GGUF file on disk</text>
+<text x="58" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">One tensor at a time, turned</text>
+<text x="58" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">into plain numbers. Read only.</text>
+<rect x="335" y="50" width="250" height="104" rx="12" fill="#0d1730" stroke="#5fd0ff" stroke-width="1.5"/><text x="353" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Rows and columns</text>
+<text x="353" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">Each row, each column, or both</text>
+<text x="353" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">becomes one point.</text>
+<rect x="630" y="50" width="250" height="104" rx="12" fill="#0d1730" stroke="#ffa64d" stroke-width="1.5"/><text x="648" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">3 directions</text>
+<text x="648" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">The three along which the</text>
+<text x="648" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">points vary the most.</text>
+<rect x="925" y="50" width="235" height="104" rx="12" fill="#0d1730" stroke="#5fe08a" stroke-width="1.5"/><text x="943" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Your browser</text>
+<text x="943" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">Rotate, zoom, compare</text>
+<text x="943" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">the same tensor by layer.</text>
+<line x1="292" y1="102" x2="331" y2="102" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="587" y1="102" x2="626" y2="102" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="882" y1="102" x2="921" y2="102" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+</svg>
