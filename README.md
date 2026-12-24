@@ -14,7 +14,7 @@
 <p align="center"><img src="docs/window.png" alt="The weight-shapes page: a tensor as a cloud of points, facts about it on the right and the same tensor in other layers below" width="100%"></p>
 <p align="center"><sub>Centre: one tensor, with its rows in green and blue and its columns in red and yellow. Right: how much of the tensor the drawing really shows. Below: the same tensor in every layer.</sub></p>
 
-[What you see](#what-you-see) · [Quick start](#quick-start) · [Add your own model](#add-your-own-model) · [How it works](#how-it-works) · [Limits](#limits)
+[What you see](#what-you-see) · [Quick start](#quick-start) · [Add your own model](#add-your-own-model) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
 
 ## Why
 
@@ -138,6 +138,17 @@ Identifiers in the code are in Portuguese; comments, messages and the page are i
 - **What can be drawn:** tensors with two dimensions, at least 16 on each side, in F32, F16, BF16, Q8_0, Q4_0, Q4_1, Q5_0, Q5_1 and Q2_K to Q6_K.
 - **The friendly names are a reading aid, not ground truth.** For Flash-Next, the model wrote them itself: each tensor type (in 1, 4 and 12 layers) and then each of the 48 layers was zeroed in memory, the model answered a fixed set of questions, and it was then asked to name the part from what changed. Where it says "not tested", no ablation was run.
 - **The 27B names were not tested at all.** They are inherited from the same tensor type in Flash-Next, or given from the facts alone, and are marked that way.
+
+## Credits
+
+The code is our own; no third-party file was copied.
+
+| Here | From | License |
+| --- | --- | --- |
+| Rows and columns together | the biplot, [Gabriel, 1971](https://doi.org/10.1093/biomet/58.3.453) | paper |
+| Decoding the quantized weights | the [`gguf` package](https://github.com/ggml-org/llama.cpp/tree/master/gguf-py) of llama.cpp | MIT |
+| Drawings of Flash-Next | [Qwen3.8 Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) by Qwen, in the [GGUF by Unsloth](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) | qwen-community-1.0 |
+| Drawings of the 27B | [Qwen3.8 27B Uncensored Cyber](https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber) by philbert440, built on [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) by Qwen | Apache-2.0 |
 
 ## Related
 
