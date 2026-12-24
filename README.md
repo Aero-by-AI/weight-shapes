@@ -141,6 +141,22 @@ Identifiers in the code are in Portuguese; comments, messages and the page are i
 
 ## Credits
 
+### Made by Aero-by-AI
+
+**weight-shapes** is created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI). These parts are our own work:
+
+| Tool | What it does |
+| --- | --- |
+| Shape viewer | Draws every 2D tensor of a model in 3D, layer by layer, and says how much of the tensor the drawing holds. |
+| Model map | Gives each tensor a signature and puts the whole model in one drawing. |
+| Concepts view | Draws groups of words as the model holds them, joined in order. |
+| Tensor and layer names | The test that zeroed each tensor type and each layer of Flash-Next in memory, and had the model name it from what changed. |
+| `compute.py` and **Add model** | Add any GGUF, compute its drawings, and continue where it stopped. |
+| `gguf_reader.py` | Reads one tensor at a time from disk, without loading the model. |
+| Ready-made drawings | The 1,138 tensors of the two models included here. |
+
+### From others
+
 The code is our own; no third-party file was copied.
 
 | Here | From | License |
@@ -150,7 +166,7 @@ The code is our own; no third-party file was copied.
 | Drawings of Flash-Next | [Qwen3.8 Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) by Qwen, in the [GGUF by Unsloth](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) | qwen-community-1.0 |
 | Drawings of the 27B | [Qwen3.8 27B Uncensored Cyber](https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber) by philbert440, built on [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) by Qwen | Apache-2.0 |
 
-## Related
+## Other tools by Aero-by-AI
 
 - [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
 - [weight-edits](https://github.com/Aero-by-AI/weight-edits): the editing methods as a small numpy library.
