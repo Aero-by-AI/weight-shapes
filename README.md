@@ -7,6 +7,7 @@
 <img alt="no GPU needed" src="https://img.shields.io/badge/GPU-not%20needed-5fe08a">
 <img alt="python 3" src="https://img.shields.io/badge/python-3-8fa3cf">
 <a href="https://www.paypal.com/donate?hosted_button_id=W2V4UD4SEXW6J"><img alt="donate with PayPal" src="https://img.shields.io/badge/donate-PayPal-0070ba?logo=paypal&logoColor=white"></a>
+<a href="https://discord.gg/Xqzf6Md7jb"><img alt="chat on Discord" src="https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white"></a>
 </p>
 
 **weight-shapes** turns every 2D weight tensor of a GGUF model into a cloud of points you can rotate in 3D. Everything is read straight from the file on disk: no GPU, the model is never loaded, and the file is never written.
@@ -195,6 +196,10 @@ The code is our own; no third-party file was copied.
 - [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
 - [weight-edits](https://github.com/Aero-by-AI/weight-edits): the editing methods as a small numpy library.
 - [moe-scanner](https://github.com/Aero-by-AI/moe-scanner): look inside every expert of a GGUF model without loading it.
+
+## Community
+
+Questions, results and ideas are welcome on the [Live weights Discord](https://discord.gg/Xqzf6Md7jb).
 
 ## Support this project
 
