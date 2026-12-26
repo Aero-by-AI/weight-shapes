@@ -58,7 +58,7 @@ Measured on Qwen3.8 Flash-Next with Portuguese words: days of the week, months, 
 
 | Model | Tensors drawn | Notes |
 |---|---|---|
-| Qwen3.8 Flash-Next UD-Q4_K_XL | 642 of 1,224 | rows and columns for all; joined view for 639; tensor and layer names; 4 word groups |
+| Qwen3.8 Flash-Next UD-Q4_K_XL, abliterated by Huihui.ai | 642 of 1,224 | rows and columns for all; joined view for 639; tensor and layer names; 4 word groups |
 | Qwen3.8 27B Uncensored Cyber Q8_0 | 496 of 851 | rows and columns for all; joined view for 90 (the rest needs the GGUF) |
 
 ## Quick start
@@ -138,6 +138,7 @@ Identifiers in the code are in Portuguese; comments, messages and the page are i
 - **Three directions are not the whole tensor.** The numbers next to each drawing say how much of the variation it holds, and how many directions it takes to hold half of it. A tensor whose 3 directions hold 5% is a blob, whatever it looks like.
 - **What can be drawn:** tensors with two dimensions, at least 16 on each side, in F32, F16, BF16, Q8_0, Q4_0, Q4_1, Q5_0, Q5_1 and Q2_K to Q6_K.
 - **The friendly names are a reading aid, not ground truth.** For Flash-Next, the model wrote them itself: each tensor type (in 1, 4 and 12 layers) and then each of the 48 layers was zeroed in memory, the model answered a fixed set of questions, and it was then asked to name the part from what changed. Where it says "not tested", no ablation was run.
+- **Neither included model is the original.** The Flash-Next file was abliterated (altered to refuse less) by Huihui.ai, and the 27B is an uncensored version. Their shapes and names can differ from those of the models Qwen released.
 - **The 27B names were not tested at all.** They are inherited from the same tensor type in Flash-Next, or given from the facts alone, and are marked that way.
 
 ## Credits
@@ -158,25 +159,24 @@ Identifiers in the code are in Portuguese; comments, messages and the page are i
 
 ### The idea behind these tools
 
-Editing the weights of a model in real time, directly in GPU memory while it runs, is the idea by Aero-by-AI that started all of this. It became [live-weights](https://github.com/Aero-by-AI/live-weights). Other ideas of ours in that project:
+Editing the weights of a model in real time, directly in GPU memory while it runs, is the idea by Aero-by-AI that started all of this. It became [live-weights](https://github.com/Aero-by-AI/live-weights). Other ideas of ours in that project, with the name each one has there:
 
-- **Moving layers in real time:** send layers from VRAM to RAM and back while the model stays loaded.
-- **Skeleton:** start the engine from a copy of the model that is almost empty, and pull in only the weights you want.
-- **Environment:** a cage where the model studies and edits its own weights.
-- **A judge made of code:** plain code, not an AI, decides whether an edit made the model better.
-- **Behavior switches:** find the direction of a behavior and turn it on or off.
-- **Answer swap:** change one answer and measure how far the change spreads.
-- **Injection:** put the chosen edits back when the model reloads.
-- **Pruning by arithmetic:** cut pieces of the model for as long as harder and harder sums stay exact.
+- **Partial load:** send layers from VRAM to RAM and back while the model stays loaded, or start the engine from a skeleton, a copy of the model that is almost empty, and pull in only the weights you want.
+- **Agent sandbox:** a closed place where the model studies and edits its own weights.
+- **Validation:** plain code, not an AI, decides whether an edit made the model better.
+- **Pulse:** fix a wrong answer with the smallest change it can find, starting where touching the model helps most.
+- **Steering directions:** find the direction of a behavior and turn it on or off.
+- **Targeted answer edit:** change one answer and measure how far the change spreads.
+- **Persistent edits:** put the chosen edits back when the model reloads.
+- **Expert pruning:** cut pieces of the model for as long as harder and harder sums stay exact.
 - **Tensor names:** the model names its own parts, from what breaks when each one is zeroed.
-- **A map that grows:** every test adds to a map of the model, like charting a brain.
-- **Live activity:** see which parts of the model a question used.
-- **The path of a question:** follow each word through the layers, drawn over the weights.
+- **State map:** every test adds to a map of the model, like charting a brain.
+- **Activation trace:** follow each word through the layers and see which parts of the model a question used.
+- **Debugger:** stop a running model at a layer, look at its state, change it and let it go on.
 
 In progress, not published yet:
 
 - **A language for weights:** a programming language that compiles straight into weight edits, applied while the model is loaded.
-- **Micro-adjustment:** fix a wrong answer with the smallest possible change, at the point where the error starts.
 - **Layer rotation:** turn a whole layer to shorten the way to the answer. An experiment: so far it has not improved the model.
 - **Live region search:** run [Heretic](https://github.com/p-e-w/heretic) (by p-e-w, AGPL-3.0) on a model that is already loaded, to find regions such as emotions. Running it live is our idea; Heretic is not ours.
 
@@ -188,7 +188,7 @@ The code is our own; no third-party file was copied.
 | --- | --- | --- |
 | Rows and columns together | the biplot, [Gabriel, 1971](https://doi.org/10.1093/biomet/58.3.453) | paper |
 | Decoding the quantized weights | the [`gguf` package](https://github.com/ggml-org/llama.cpp/tree/master/gguf-py) of llama.cpp | MIT |
-| Drawings of Flash-Next | [Qwen3.8 Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) by Qwen, in the [GGUF by Unsloth](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) | qwen-community-1.0 |
+| Drawings of Flash-Next | [Qwen3.8 Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) by Qwen, in the [GGUF by Unsloth](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF), altered by [Huihui.ai](https://huggingface.co/huihui-ai) (abliterated) | qwen-community-1.0 |
 | Drawings of the 27B | [Qwen3.8 27B Uncensored Cyber](https://huggingface.co/philbert440/Qwen3.8-27B-Uncensored-Cyber) by philbert440, built on [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) by Qwen | Apache-2.0 |
 
 ## Other tools by Aero-by-AI
@@ -196,6 +196,7 @@ The code is our own; no third-party file was copied.
 - [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
 - [weight-edits](https://github.com/Aero-by-AI/weight-edits): the editing methods as a small numpy library.
 - [moe-scanner](https://github.com/Aero-by-AI/moe-scanner): look inside every expert of a GGUF model without loading it.
+- [model-inspection](https://github.com/Aero-by-AI/model-inspection): read everything a GGUF file says about a model, and compare two files.
 
 ## Community
 
