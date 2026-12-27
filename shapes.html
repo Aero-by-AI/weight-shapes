@@ -73,7 +73,7 @@ html body #preset{max-width:190px;padding:2px 6px;font-size:12px;margin-left:8px
 </style>
 <link rel="stylesheet" href="/theme.css">
 </head><body>
-<div class="linha" id="modos"><button id="mPesos" onclick="modo('pesos')">Model weights</button><button id="mMapa" onclick="modo('mapa')">Model map</button><button id="mConceitos" onclick="modo('conceitos')">Concepts</button><span style="margin-left:auto"></span><span id="perfilCx" style="display:none"><span class="cinza">Model</span> <select id="perfis" onchange="trocaPerfil(this.value)"></select></span><button id="mAdd" onclick="abreAdd()">Add model</button></div>
+<div class="linha" id="modos"><button id="mPesos" onclick="modo('pesos')">Model weights</button><button id="mMapa" onclick="modo('mapa')">Model map</button><button id="mConceitos" onclick="modo('conceitos')">Concepts</button><span style="margin-left:auto"></span><span id="perfilCx" style="display:none"><span class="cinza">Model</span> <select id="perfis" onchange="trocaPerfil(this.value)"></select></span><button id="mAdd" onclick="abreAdd()">Add model</button><button type="button" id="aboutOpen">About</button></div>
 <dialog id="add"><form onsubmit="adiciona();return false">
  <h3>Add model</h3>
  <div class="cinza">Choose a GGUF file on this computer. It is only read: nothing is copied or changed.</div>
@@ -354,4 +354,18 @@ $('grade').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)
 // color presets are kept on the server; the first time, the colors already chosen in this browser become the "My colors" preset
 api('formas_cores',{}).then(r=>{PRESETS=r.presets||{};if(!Object.keys(PRESETS).length&&localStorage.getItem('formas_cores'))return api('formas_cores',{salvar:'My colors',cores:CORES}).then(r=>{PRESETS=r.presets||{}})}).catch(()=>{}).then(()=>{const s=$('preset');if(s)s.outerHTML=presetHtml()});
 modo(['pesos','mapa','conceitos'].includes(localStorage.getItem('formas_modo'))?localStorage.getItem('formas_modo'):'pesos');
-</script></body></html>
+</script><!-- ABOUT --><style>
+
+#about{width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;background:var(--caixa);color:var(--t);border:1px solid var(--bl);border-radius:10px;overflow:auto;white-space:normal}#about::backdrop{background:#000a}
+#about h2,#about h3{margin:0;padding:14px;font-size:13px;font-weight:600;color:#fff}#about h2{border-bottom:1px solid var(--bl)}#about h3{border-top:1px solid var(--bl);padding-bottom:0}#about p{margin:0;padding:12px 14px 0}
+#about dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0;padding:12px 14px 14px}#about dt{color:var(--m);white-space:nowrap}#about dd{margin:0;overflow-wrap:anywhere}
+#about form{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:9px 14px;border-top:1px solid var(--bl)}
+</style>
+<dialog id="about" aria-labelledby="aboutName"><h2 id="aboutName">weight-shapes</h2>
+<p>See the shape of a language model&#x27;s weights.</p>
+<dl><dt>Made by</dt><dd><a href="https://github.com/Aero-by-AI" target="_blank" rel="noopener">Aero-by-AI</a></dd><dt>GitHub</dt><dd><a href="https://github.com/Aero-by-AI/weight-shapes" target="_blank" rel="noopener">Aero-by-AI/weight-shapes</a></dd><dt>License</dt><dd>MIT</dd></dl>
+<h3>Updates</h3>
+<dl><dt>27 Dec 2026</dt><dd>License changed to MIT.</dd><dt>24 Dec 2026</dt><dd>Models can be added on the page.</dd><dt>23 Dec 2026</dt><dd>First public version.</dd></dl>
+<form method="dialog"><a href="https://github.com/Aero-by-AI/weight-shapes/commits/main" target="_blank" rel="noopener">All updates</a><button>Close</button></form></dialog>
+<script>document.getElementById('aboutOpen').onclick=()=>document.getElementById('about').showModal()</script><!-- /ABOUT -->
+</body></html>
