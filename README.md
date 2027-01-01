@@ -218,6 +218,7 @@ The code is our own; no third-party file was copied.
 
 ## Updates
 
+- **1 Jan 2027:** Model map corrected: the curve that places each tensor was one direction ahead. Tensors move on the map, and the other views do not change.
 - **27 Dec 2026:** License changed to MIT.
 - **24 Dec 2026:** Models can be added on the page.
 - **23 Dec 2026:** First public version.

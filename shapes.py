@@ -218,8 +218,8 @@ def _feitio(W):
 
 def _curva(e):
     """How much of the variation is already in the first directions, at 16 fixed fractions of the number of directions."""
-    c = np.cumsum(e, dtype=np.float64)
-    return c[np.minimum(len(e) - 1, (FRACOES * len(e)).astype(int))]
+    c = np.concatenate([[0.0], np.cumsum(e, dtype=np.float64)])       # c[k] = share of the first k directions
+    return np.interp(FRACOES * len(e), np.arange(len(c)), c)
 
 
 def _juntas(W, k=3):
